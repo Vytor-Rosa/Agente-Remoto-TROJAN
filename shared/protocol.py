@@ -22,4 +22,3 @@ def decode_message(message_bytes: bytes) -> dict:
         raise ValueError("A mensagem deve ser um objeto JSON.")
 
     return message
-

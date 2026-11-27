@@ -3,9 +3,9 @@
 from shared.protocol import encode_message, decode_message
 
 original={
-    "type": "identification",
-    "agent-id": "12345",
-    "version": "1.0"
+    "type": 'identification',
+    "agent-id": '12345',
+    "version": '1.0'
 }
 
 encoded = encode_message(original)

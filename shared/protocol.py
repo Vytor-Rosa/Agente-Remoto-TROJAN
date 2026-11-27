@@ -56,4 +56,17 @@ def receive_exactly(sock, size: int) -> bytes:
 
     return bytes(data)
 
-#def recive_message()
+def recive_message(sock) -> dict:
+    """
+    Recebe a mensagem completa do socket.
+    """
+
+    header = receive_exactly(sock, 4)
+
+    message_size = struct.unpack("!I", header)[0]
+
+    if message_size == 0 or message_size > MAX_MESSAGE_SIZE:
+        raise ValueError(f"Tamanho da mensagem inválido: {message_size} bytes.")
+
+    payload = receive_exactly(sock, message_size)
+    return decode_message(payload)

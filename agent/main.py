@@ -1,0 +1,1 @@
+# Inicia o agente na VM e estabelece comunicação.

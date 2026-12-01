@@ -3,6 +3,7 @@ import socket
 import struct
 
 from shared.protocol import recive_message, encode_message
+from shared.auth import generate_nonce, encode_nonce, decode_nonce
 
 sock_a, sock_b = socket.socketpair()
 
@@ -30,6 +31,14 @@ receive_message = recive_message(sock_b)
 print("Mensagem original:", original)
 print("\nMensagem recebida:", receive_message)
 print("\nResultado do teste:", original == receive_message)
+
+nonce_a = generate_nonce()  # Gera um nonce aleatório para autenticação segura
+nonce_b = generate_nonce()  # Gera outro nonce aleatório para autenticação segura
+
+nonce_a_encoded = encode_nonce(nonce_a)  # Codifica o nonce em base64 para transmissão segura
+noce_a_decoded = decode_nonce(nonce_a_encoded)  # Decodifica o nonce de volta para bytes
+
+print("\nNonce A encode test:", nonce_a == noce_a_decoded)  # Verifica se o nonce original e o decodificado são iguais
 
 sock_a.close()
 sock_b.close()

@@ -3,6 +3,7 @@
 import socket
 
 from shared.protocol import recive_message, send_message
+from shared.auth import generate_nonce, encode_nonce
 
 HOST = "127.0.0.1"
 PORT = 5000
@@ -19,11 +20,16 @@ client_socket, client_address = server_socket.accept()
 
 print(f"Conexão estabelecida com {client_address}")
 
-message = recive_message(client_socket)
-print(f"Mensagem recebida: {message}")
+nonce = generate_nonce()  # Gera um nonce aleatório para autenticação segura
+encoded_nonce = encode_nonce(nonce)  # Codifica o nonce em base64 para transmissão segura
 
-send_message(client_socket, {"type": "acknowledgment", "status": "accepted", "agent-id": message.get("agent-id")})
-print(f"Mensagem enviada")
+challange = {
+    "type": "challenge",
+    "nonce": encoded_nonce
+}
+
+send_message(client_socket, challange)
+print(f"Desafio enviado: {challange}")
 
 client_socket.close()
 server_socket.close()

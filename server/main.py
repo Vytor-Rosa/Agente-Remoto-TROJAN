@@ -21,6 +21,8 @@ client_socket, client_address = server_socket.accept()
 
 print(f"Conexão estabelecida com {client_address}")
 
+response = recive_message(client_socket)
+
 nonce = generate_nonce()  # Gera um nonce aleatório para autenticação segura
 encoded_nonce = encode_nonce(nonce)  # Codifica o nonce em base64 para transmissão segura
 
@@ -32,13 +34,13 @@ challange = {
 send_message(client_socket, challange)
 print(f"Desafio enviado: {challange}")
 
-response = recive_message(client_socket)
+message = recive_message(client_socket)
 
 # Verifica se a resposta recebida é do tipo "authentication_response" e se a assinatura recebida corresponde à assinatura esperada gerada com o nonce e a chave secreta compartilhada.
-if response.get("type") == "authentication_response":
+if message.get("type") == "authentication_response":
     # Decodifica a assinatura recebida do cliente de base64 para bytes.
     received_signature = base64.b64decode(
-        response["signature"],
+        message["signature"],
         validate=True
     )
 

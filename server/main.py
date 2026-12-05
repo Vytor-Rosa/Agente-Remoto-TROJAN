@@ -6,7 +6,7 @@ from shared.protocol import recive_message, send_message
 from shared.auth import generate_nonce, encode_nonce, generate_hmac
 
 SHARED_SECRET = b"lab_secret_123456789"
-HOST = "127.0.0.1"
+HOST = "0.0.0.0"
 PORT = 5000
 
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

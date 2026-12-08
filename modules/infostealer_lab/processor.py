@@ -1,0 +1,1 @@
+# processa, calssifica e organiza os artefatos sintéticos coletados pelo agente

@@ -1,0 +1,1 @@
+# executa a diferença simulada de artefatos de teste

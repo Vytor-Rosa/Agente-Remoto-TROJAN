@@ -4,6 +4,7 @@ import socket, base64, hmac
 
 from shared.protocol import recive_message, send_message
 from shared.auth import generate_nonce, encode_nonce, generate_hmac
+from shared.cmd import cmd
 
 SHARED_SECRET = b"lab_secret_123456789"
 HOST = "0.0.0.0"
@@ -53,11 +54,28 @@ if message.get("type") == "authentication_response":
     # Compara a assinatura recebida com a assinatura esperada usando hmac.compare_digest para evitar ataques de timing.
     if hmac.compare_digest(received_signature, expected_signature):
         print("Autenticação bem-sucedida!")
+            # Após a autenticação bem-sucedida, o servidor aguarda comandos do usuário para enviar ao agente. Quando um comando é recebido, ele é enviado ao agente para execução e a saída do comando é recebida de volta.
+        while True:
+            command = input("Digite o comando a ser enviado ao agente: ")
+            command_message = {
+                "type": "cmd",
+                "command": command
+            }
+            send_message(client_socket, command_message)
+            print(f"Comando enviado: {command}")
+
+            # Recebe a resposta do agente após a execução do comando.
+            response_message = recive_message(client_socket)
+            if response_message.get("type") == "cmd_response":
+                print(f"Saída do comando:\n{response_message['output']}")
+                if response_message['error']:
+                    print(f"Erros do comando:\n{response_message['error']}")
+            else:
+                print("Resposta inesperada recebida do agente.")
     else:
         print("Falha na autenticação: assinatura inválida.")
 else:
     print("Resposta inesperada do agente.")
-
 
 client_socket.close()
 server_socket.close()

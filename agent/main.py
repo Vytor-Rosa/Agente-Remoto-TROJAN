@@ -5,6 +5,7 @@ import base64
 
 from shared.auth import decode_nonce, generate_hmac
 from shared.protocol import send_message, recive_message
+from shared.cmd import cmd
 
 SHARED_SECRET = b"lab_secret_123456789"
 HOST = "25.50.11.30"
@@ -43,6 +44,14 @@ if received_message.get("type") == "challenge":
     send_message(client_socket, response)
 
     print("Resposta de autenticação enviada!")
+
+    # Aguarda comandos do servidor e executa-os usando a função cmd. A saída do comando é enviada de volta ao servidor.
+    while True:
+        command = recive_message(client_socket)
+        if command.get("type") == "cmd":
+            cmd(client_socket, command["command"])
+        else:
+            print("Mensagem inesperada recebida do servidor.")
 
 else:
     print("Mensagem inesperada recebida do servidor.")

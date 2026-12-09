@@ -8,7 +8,7 @@ from shared.protocol import send_message, recive_message
 from shared.cmd import cmd
 
 SHARED_SECRET = b"lab_secret_123456789"
-HOST = "26.197.53.155"
+HOST = "191.253.121.147"
 PORT = 5000
 
 client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

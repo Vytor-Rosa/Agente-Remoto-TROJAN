@@ -9,7 +9,6 @@ from shared.cmd import cmd
 SHARED_SECRET = b"lab_secret_123456789"
 HOST = "0.0.0.0"
 PORT = 5000
-
 server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
 server_socket.bind((HOST, PORT))
